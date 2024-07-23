@@ -28,12 +28,14 @@ class _SplashPageState extends State<SplashPage> {
     if (isAuth) {
       Future.delayed(
         const Duration(seconds: 2),
-        () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const MainPage())),
+        () => Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const MainPage())),
       );
     } else {
       Future.delayed(
         const Duration(seconds: 2),
-        () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const OnBoarding1Page())),
+        () => Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const OnBoarding1Page())),
       );
     }
   }
@@ -45,10 +47,9 @@ class _SplashPageState extends State<SplashPage> {
         width: double.infinity,
         decoration: const BoxDecoration(
             image: DecorationImage(
-              image: AssetImage("assets/images/bg_color.png"),
-              fit: BoxFit.cover,
-              )
-          ),
+          image: AssetImage("assets/images/bg_color.png"),
+          fit: BoxFit.cover,
+        )),
         child: Column(
           children: [
             const Spacer(),

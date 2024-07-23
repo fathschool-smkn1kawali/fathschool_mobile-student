@@ -1,11 +1,20 @@
-import 'package:fath_school/data/datasources/auth_local_datasource.dart';
+import 'package:fath_school/data/datasources/activity_log_remote_datasource.dart';
+import 'package:fath_school/data/datasources/info_remote_datasource.dart';
 import 'package:fath_school/data/datasources/journal_remote_datasource.dart';
+import 'package:fath_school/presentation/auth/bloc/forgot_password/forgot_password_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/add_journal/add_journal_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/change_password/change_password_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/get_activity_log/get_activity_log_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/get_details_permission/get_details_permission_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/get_leaves_type/get_leaves_type_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/get_permission_list/get_permission_list_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/info/info_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/qrin_attendance/qrin_attendance_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/qrout_attendance/qrout_attendance_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/student_attendance/student_attendance_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/update_profile/update_profile_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/data/datasources/attendance_remote_datasource.dart';
 import 'package:fath_school/data/datasources/auth_remote_datasource.dart';
@@ -19,15 +28,17 @@ import 'package:fath_school/presentation/home/bloc/get_school/get_school_bloc.da
 import 'package:fath_school/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/update_user_register_face/update_user_register_face_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:http/http.dart' as http;
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'core/core.dart';
 import 'presentation/auth/bloc/login/login_bloc.dart';
 import 'presentation/auth/pages/splash_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('id_ID', null)
+      .then((_) => runApp(const MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -42,6 +53,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => LogoutBloc(AuthRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) => UpdateProfileBloc(AuthRemoteDatasource()),
         ),
         BlocProvider(
           create: (context) =>
@@ -69,12 +83,10 @@ class MyApp extends StatelessWidget {
               GetAttendanceByDateBloc(AttendanceRemoteDatasource()),
         ),
         BlocProvider(
-          create: (context) =>
-              GetLessonBloc(AttendanceRemoteDatasource()),
+          create: (context) => GetLessonBloc(AttendanceRemoteDatasource()),
         ),
         BlocProvider(
-          create: (context) =>
-              QrinAttendanceBloc(AttendanceRemoteDatasource()),
+          create: (context) => QrinAttendanceBloc(AttendanceRemoteDatasource()),
         ),
         BlocProvider(
           create: (context) =>
@@ -89,6 +101,32 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => AddJournalBloc(JournalRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              GetPermissionListBloc(PermissonRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) => LeavesBloc(PermissonRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              GetDetailsPermissionBloc(PermissonRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              GetActivityLogBloc(ActivityLogRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) => InfoBloc(InfoRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              ForgotPasswordBloc(authRemoteDatasource: AuthRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              ChangePasswordBloc(datasource: AuthRemoteDatasource()),
         ),
       ],
       child: MaterialApp(
@@ -151,7 +189,7 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
             Text(
               '$_counter',
-              style: Theme.of(context).textTheme.headline6,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
           ],
         ),

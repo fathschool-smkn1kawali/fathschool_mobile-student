@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../core/components/components.dart';
 import '../../../core/constants/colors.dart';
 
 class MenuButton extends StatelessWidget {
@@ -18,10 +17,17 @@ class MenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Get the screen size
+    final Size screenSize = MediaQuery.of(context).size;
+    // Calculate the responsive size for padding and icon dimensions
+    final double padding = screenSize.width * 0.025; // 2.5% of screen width
+    final double iconSize = screenSize.width * 0.09; // 9% of screen width
+    final double fontSize = screenSize.width * 0.030; // 2.5% of screen width
+
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        padding: const EdgeInsets.all(10.0),
+        padding: EdgeInsets.all(padding),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18.0),
@@ -34,13 +40,15 @@ class MenuButton extends StatelessWidget {
           children: [
             SvgPicture.asset(
               iconPath,
-              width: 40.0,
-              height: 40.0,
+              width: iconSize,
+              height: iconSize,
             ),
-            const SpaceHeight(4.0),
+            const SizedBox(
+                height:
+                    4.0), // Responsive spacing can also be adjusted if needed
             Text(
               label,
-              style: const TextStyle(fontSize: 12.0),
+              style: TextStyle(fontSize: fontSize),
             ),
           ],
         ),

@@ -81,6 +81,12 @@ class _RegisterFaceAttendencePageState
     _initializeCamera();
   }
 
+  @override
+  void dispose() {
+    stopCamera();
+    super.dispose();
+  }
+
   void _initializeCamera() async {
     _availableCameras = await availableCameras();
     _controller = CameraController(
@@ -269,11 +275,15 @@ class _RegisterFaceAttendencePageState
                         );
                       },
                       success: (data) {
-                        // AuthLocalDataSource()
-                        //     .reSaveAuthData(responseModel.user!);
-                        // Navigator.pop(context);
+                        // Memperbarui data autentikasi lokal
                         AuthLocalDatasource().updateAuthData(data);
-                        context.pushReplacement(const MainPage());
+
+                        // Mengganti halaman saat ini dengan MainPage dan menghapus semua halaman sebelumnya
+                        Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute(
+                              builder: (context) => const MainPage()),
+                          (Route<dynamic> route) => false,
+                        );
                       },
                     );
                   },
@@ -331,6 +341,12 @@ class _RegisterFaceAttendencePageState
         register = true;
       });
     }
+  }
+
+  void stopCamera() async {
+    await _controller?.stopImageStream();
+    await _controller?.dispose();
+    _controller = null;
   }
 
   Widget buildResult() {

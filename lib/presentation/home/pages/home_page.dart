@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
+import 'package:fath_school/presentation/home/pages/info_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -25,6 +27,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:location/location.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/core.dart';
 import '../widgets/menu_button.dart';
@@ -43,6 +46,8 @@ class _HomePageState extends State<HomePage> {
   double? _longitude;
   String _currentTime = '';
   String? _userName = '';
+  String? _profilePhotoPath = '';
+  bool _isAlertShown = false;
 
   @override
   void initState() {
@@ -121,6 +126,8 @@ class _HomePageState extends State<HomePage> {
     final authData = await AuthLocalDatasource().getAuthData();
     setState(() {
       _userName = authData?.user?.name ?? 'Hello, Chopper Sensei';
+      _profilePhotoPath =
+          authData?.user?.profilePhotoPath ?? 'smkn-kawali-1.png';
     });
   }
 
@@ -169,10 +176,19 @@ class _HomePageState extends State<HomePage> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(50.0),
                         child: Image.network(
-                          'https://i.pinimg.com/originals/1b/14/53/1b14536a5f7e70664550df4ccaa5b231.jpg',
+                          '${Variables.baseUrl}/storage/images/${_profilePhotoPath ?? 'smkn-kawali-1.png'}',
                           width: 48.0,
                           height: 48.0,
                           fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            // Jika terjadi error saat memuat gambar dari jaringan, tampilkan gambar dari asset lokal
+                            return Image.asset(
+                              'assets/images/Logo-SMKN-1-Kawali.png',
+                              width: 48.0,
+                              height: 48.0,
+                              fit: BoxFit.cover,
+                            );
+                          },
                         ),
                       ),
                       const SpaceWidth(12.0),
@@ -206,7 +222,8 @@ class _HomePageState extends State<HomePage> {
                           ),
                         ),
                         Text(
-                          DateTime.now().toFormattedDate(),
+                          DateFormat("EEEE, d MMMM yyyy", "id_ID")
+                              .format(DateTime.now()),
                           style: const TextStyle(
                             color: AppColors.grey,
                             fontSize: 12.0,
@@ -216,11 +233,47 @@ class _HomePageState extends State<HomePage> {
                         const Divider(),
                         const SpaceHeight(30.0),
                         Text(
-                          DateTime.now().toFormattedDate(),
+                          DateFormat("EEEE, d MMMM yyyy", "id_ID")
+                              .format(DateTime.now()),
                           style: const TextStyle(
                             fontWeight: FontWeight.w600,
                             color: AppColors.grey,
                           ),
+                        ),
+                        BlocBuilder<GetSchoolBloc, GetSchoolState>(
+                          builder: (context, state) {
+                            return state.maybeWhen(
+                              success: (data) {
+                                final productionStatus = data.productionStatus;
+                                if (productionStatus == 'Maintenance' &&
+                                    !_isAlertShown) {
+                                  WidgetsBinding.instance
+                                      .addPostFrameCallback((_) {
+                                    showMaintenanceAlert(context);
+                                    setState(() {
+                                      _isAlertShown = true;
+                                    });
+                                  });
+                                  return const SizedBox
+                                      .shrink(); // Return an empty widget
+                                } else if (productionStatus != 'Alpha' &&
+                                    !_isAlertShown) {
+                                  WidgetsBinding.instance
+                                      .addPostFrameCallback((_) {
+                                    showClosableAlert(
+                                        context, data.linkGooglePlay!);
+                                    setState(() {
+                                      _isAlertShown = true;
+                                    });
+                                  });
+                                  return const SizedBox.shrink();
+                                } else {
+                                  return const SizedBox.shrink();
+                                }
+                              },
+                              orElse: () => const SizedBox.shrink(),
+                            );
+                          },
                         ),
                         const SpaceHeight(6.0),
                         BlocBuilder<GetSchoolBloc, GetSchoolState>(
@@ -293,7 +346,7 @@ class _HomePageState extends State<HomePage> {
                       ],
                     ),
                   ),
-                  const SpaceHeight(80.0),
+                  const SpaceHeight(40.0),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: GridView(
@@ -483,82 +536,10 @@ class _HomePageState extends State<HomePage> {
                           },
                         ),
                         MenuButton(
-                          label: 'Riwayat Guru',
+                          label: 'Riwayat Absen',
                           iconPath: Assets.icons.menu.riwayat.path,
                           onPressed: () {
                             context.push(const HistoryPage());
-                          },
-                        ),
-BlocConsumer<IsQredinBloc, IsQredinState>(
-  listener: (context, state) {},
-  builder: (context, state) {
-    final isCheckin = state.maybeWhen(
-      orElse: () => false,
-      success: (data) => data.isCheckedin,
-    );
-
-    return MenuButton(
-      label: 'Masuk',
-      iconPath: Assets.icons.menu.masuk.path,
-      onPressed: () {
-        if (isCheckin) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Anda sudah melakukan QR In'),
-              backgroundColor: AppColors.red,
-            ),
-          );
-        } else {
-          context.push(QRInPage());
-        }
-      },
-    );
-  },
-),
-
-BlocConsumer<IsQredinBloc, IsQredinState>(
-  listener: (context, state) {},
-  builder: (context, state) {
-    final isCheckin = state.maybeWhen(
-      orElse: () => false,
-      success: (data) => data.isCheckedin,
-    );
-    final isCheckout = state.maybeWhen(
-      orElse: () => false,
-      success: (data) => data.isCheckedout,
-    );
-
-    return MenuButton(
-      label: 'Keluar',
-      iconPath: Assets.icons.menu.keluar.path,
-      onPressed: () {
-        if (!isCheckin) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Anda belum melakukan QR In'),
-              backgroundColor: AppColors.red,
-            ),
-          );
-        } else if (isCheckout) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Anda sudah melakukan QR Out'),
-              backgroundColor: AppColors.red,
-            ),
-          );
-        } else {
-          context.push(QROutPage());
-        }
-      },
-    );
-  },
-),
-
-                        MenuButton(
-                          label: 'Riwayat Siswa',
-                          iconPath: Assets.icons.menu.riwayat.path,
-                          onPressed: () {
-                            context.push(const StudentHistoryPage());
                           },
                         ),
                         MenuButton(
@@ -576,24 +557,24 @@ BlocConsumer<IsQredinBloc, IsQredinState>(
                           },
                         ),
                         MenuButton(
-                          label: 'Jurnal',
+                          label: 'Ulasan ',
                           iconPath: Assets.icons.menu.jurnal.path,
                           onPressed: () {
                             context.push(const JournalPage());
                           },
                         ),
                         MenuButton(
-                          label: 'List Jurnal',
+                          label: 'List Ulasan',
                           iconPath: Assets.icons.menu.catatan.path,
                           onPressed: () {
                             context.push(const JournalListPage());
                           },
                         ),
                         MenuButton(
-                          label: 'Info Siswa',
-                          iconPath: Assets.icons.menu.info.path,
+                          label: 'Info',
+                          iconPath: Assets.icons.menu.information.path,
                           onPressed: () {
-                            context.push(const ClassInfoPage());
+                            context.push(const InfoPage());
                           },
                         ),
                       ],
@@ -763,166 +744,49 @@ BlocConsumer<IsQredinBloc, IsQredinState>(
   }
 }
 
+Future<void> _launchURL(String urlString) async {
+  final Uri url = Uri.parse(urlString);
+  if (!await launchUrl(url)) {
+    throw Exception('Could not launch $urlString');
+  }
+}
 
-            // BlocBuilder<GetSchoolBloc, GetSchoolState>(
-                        //   builder: (context, state) {
-                        //     final latitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.latitude!),
-                        //     );
-                        //     final longitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.longtitude!),
-                        //     );
+// Fungsi untuk menampilkan alert yang bisa ditutup
+void showClosableAlert(BuildContext context, String url) {
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: const Text('Pembaruan Diperlukan'),
+        content: const Text(
+            'Sekarang aplikasi sudah tersedia di Google Play Store, Silahkan unduh.'),
+        actions: <Widget>[
+          TextButton(
+            child: const Text('Download'),
+            onPressed: () {
+              _launchURL(url);
+            },
+          ),
+        ],
+      );
+    },
+  );
+}
 
-                        //     final radiusPoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.radius!),
-                        //     );
-                        //     return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
-                        //       listener: (context, state) {
-                        //         //
-                        //       },
-                        //       builder: (context, state) {
-                        //         final isCheckin = state.maybeWhen(
-                        //           orElse: () => false,
-                        //           success: (data) => data.isCheckedin,
-                        //         );
-
-                        //         return MenuButton(
-                        //           label: 'Masuk',
-                        //           iconPath: Assets.icons.menu.masuk.path,
-                        //           onPressed: () async {
-                        //             // Deteksi lokasi palsu
-
-                        //             // masuk page checkin
-
-                        //             final distanceKm =
-                        //                 RadiusCalculate.calculateDistance(
-                        //                     _latitude ?? 0.0,
-                        //                     _longitude ?? 0.0,
-                        //                     latitudePoint,
-                        //                     longitudePoint);
-
-                        //             final position =
-                        //                 await Geolocator.getCurrentPosition();
-
-                        //             if (position.isMocked) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda menggunakan lokasi palsu'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-
-                        //             if (distanceKm > radiusPoint) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda diluar jangkauan absen'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-
-                        //             // if (isCheckin) {
-                        //             //   ScaffoldMessenger.of(context).showSnackBar(
-                        //             //     const SnackBar(
-                        //             //       content: Text('Anda sudah checkin'),
-                        //             //       backgroundColor: AppColors.red,
-                        //             //     ),
-                        //             //   );
-                        //             // } else {
-                        //               context.push(QRInPage());
-                        //             // }
-                        //           },
-                        //         );
-                        //       },
-                        //     );
-                        //   },
-                        // ),
-                        // BlocBuilder<GetSchoolBloc, GetSchoolState>(
-                        //   builder: (context, state) {
-                        //     final latitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.latitude!),
-                        //     );
-                        //     final longitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.longtitude!),
-                        //     );
-
-                        //     final radiusPoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.radius!),
-                        //     );
-                        //     return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
-                        //       listener: (context, state) {
-                        //         //
-                        //       },
-                        //       builder: (context, state) {
-                        //         final isCheckin = state.maybeWhen(
-                        //           orElse: () => false,
-                        //           success: (data) => data.isCheckedin,
-                        //         );
-
-                        //         return MenuButton(
-                        //           label: 'Keluar',
-                        //           iconPath: Assets.icons.menu.keluar.path,
-                        //           onPressed: () async {
-                        //             // Deteksi lokasi palsu
-
-                        //             // masuk page checkin
-
-                        //             final distanceKm =
-                        //                 RadiusCalculate.calculateDistance(
-                        //                     _latitude ?? 0.0,
-                        //                     _longitude ?? 0.0,
-                        //                     latitudePoint,
-                        //                     longitudePoint);
-
-                        //             final position =
-                        //                 await Geolocator.getCurrentPosition();
-
-                        //             if (position.isMocked) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda menggunakan lokasi palsu'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-
-                        //             if (distanceKm > radiusPoint) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda diluar jangkauan absen'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-
-                        //             // if (isCheckin) {
-                        //             //   ScaffoldMessenger.of(context).showSnackBar(
-                        //             //     const SnackBar(
-                        //             //       content: Text('Anda sudah checkin'),
-                        //             //       backgroundColor: AppColors.red,
-                        //             //     ),
-                        //             //   );
-                        //             // } else {
-                        //               context.push(QROutPage());
-                        //             // }
-                        //           },
-                        //         );
-                        //       },
-                        //     );
-                        //   },
-                        // ),
+void showMaintenanceAlert(BuildContext context) {
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (BuildContext context) {
+      return const AlertDialog(
+        title: Text('Aplikasi Sedang Dalam Pemeliharaan'),
+        content: Text(
+          "Kami sedang melakukan pemeliharaan rutin untuk meningkatkan kualitas layanan kami. Aplikasi ini akan kembali dapat diakses segera setelah pemeliharaan selesai.\n\n"
+          "Kami mohon maaf atas ketidaknyamanan ini dan terima kasih atas kesabaran Anda.\n\n"
+          "Salam,\nTim Pengembang",
+        ),
+      );
+    },
+  );
+}

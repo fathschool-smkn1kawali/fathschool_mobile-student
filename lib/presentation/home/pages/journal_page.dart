@@ -13,6 +13,7 @@ import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.da
 import 'package:fath_school/presentation/home/pages/main_page.dart';
 import 'package:fath_school/core/core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 class JournalPage extends StatefulWidget {
   const JournalPage({Key? key}) : super(key: key);
 
@@ -26,6 +27,7 @@ class _JournalPageState extends State<JournalPage> {
   late final TextEditingController timeController;
   late final TextEditingController descriptionController;
   String? _selectedClassName;
+  int? _selectedRating;
 
   @override
   void initState() {
@@ -67,7 +69,8 @@ class _JournalPageState extends State<JournalPage> {
   }
 
   String formatTime(TimeOfDay time) {
-    final formattedTime = '${time.hour}:${time.minute.toString().padLeft(2, '0')}:00';
+    final formattedTime =
+        '${time.hour}:${time.minute.toString().padLeft(2, '0')}:00';
     return formattedTime;
   }
 
@@ -86,96 +89,44 @@ class _JournalPageState extends State<JournalPage> {
         Scaffold(
           appBar: AppBar(
             backgroundColor: Colors.transparent,
-            title: const Text("Jurnal"),
+            title: const Text("Ulasan"),
           ),
           backgroundColor: Colors.transparent,
           body: ListView(
             padding: const EdgeInsets.all(18.0),
             children: [
-              CustomDatePicker(
-                label: 'Tanggal',
-                onDateSelected: (selectedDate) =>
-                    dateController.text = formatDate(selectedDate).toString(),
-              ),
-              const SizedBox(height: 16.0),
-              CustomTimePicker(
-                label: 'Jam',
-                onTimeSelected: (selectedTime) {
-                  timeController.text = formatTime(selectedTime);
-                },
-              ),
-              const SizedBox(height: 16.0),
               const Padding(
                 padding: EdgeInsets.only(bottom: 12.0),
                 child: Text(
-                  'Kelas',
+                  'Rating',
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
-              DropdownButtonFormField(
+              DropdownButtonFormField<int>(
                 decoration: const InputDecoration(
-                  labelText: 'Kelas',
+                  labelText: 'Rating',
                   border: OutlineInputBorder(),
                 ),
-                value: _selectedClassName,
-                onChanged: (value) {
+                value: _selectedRating,
+                onChanged: (int? newValue) {
                   setState(() {
-                    _selectedClassName = value as String?;
+                    _selectedRating = newValue;
+                    print('Selected rating: $newValue');
                   });
                 },
-                items: context.watch<GetLessonBloc>().state.maybeWhen(
-                      orElse: () => [],
-                      success: (lessons) => lessons.map((lesson) {
-                        return DropdownMenuItem(
-                          value: lesson.className,
-                          child: Text(
-                              '${lesson.className} | ${lesson.timeIn} - ${lesson.timeOut}'),
-                        );
-                      }).toList(),
-                    ),
+                items: List<DropdownMenuItem<int>>.generate(5, (int index) {
+                  int value = index + 1;
+                  return DropdownMenuItem<int>(
+                    value: value,
+                    child: Text('⭐' * value),
+                  );
+                }),
               ),
               const SizedBox(height: 16.0),
               CustomTextField(
                 controller: descriptionController,
-                label: 'Deskripsi',
+                label: 'Ulasan',
                 maxLines: 5,
-              ),
-              const SizedBox(height: 26.0),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
-                child: GestureDetector(
-                  onTap: _pickImage,
-                  child: imagePath == null
-                      ? DottedBorder(
-                          borderType: BorderType.RRect,
-                          color: Colors.grey,
-                          radius: const Radius.circular(18.0),
-                          dashPattern: const [8, 5],
-                          child: Center(
-                            child: SizedBox(
-                              height: 200.0,
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: const [
-                                  Icon(Icons.image, size: 40),
-                                  SizedBox(height: 18.0),
-                                  Text('Lampiran'),
-                                ],
-                              ),
-                            ),
-                          ),
-                        )
-                      : ClipRRect(
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(18.0),
-                          ),
-                          child: Image.file(
-                            File(imagePath!),
-                            fit: BoxFit.cover,
-                            height: 200.0,
-                          ),
-                        ),
-                ),
               ),
               const SizedBox(height: 65.0),
               BlocConsumer<AddJournalBloc, AddJournalState>(
@@ -201,7 +152,7 @@ class _JournalPageState extends State<JournalPage> {
                       _clearImagePath();
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Jurnal berhasil ditambahkan'),
+                          content: Text('Ulasan berhasil ditambahkan'),
                           backgroundColor: AppColors.primary,
                         ),
                       );
@@ -230,7 +181,7 @@ class _JournalPageState extends State<JournalPage> {
                                 ),
                               );
                         },
-                        label: 'Kirim Jurnal',
+                        label: 'Kirim Ulasan',
                       );
                     },
                     loading: () => const Center(

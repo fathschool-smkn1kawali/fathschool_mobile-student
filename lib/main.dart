@@ -2,8 +2,10 @@ import 'package:fath_school/data/datasources/activity_log_remote_datasource.dart
 import 'package:fath_school/data/datasources/info_remote_datasource.dart';
 import 'package:fath_school/data/datasources/firebase_messanging_remote_datasource.dart';
 import 'package:fath_school/data/datasources/journal_remote_datasource.dart';
+import 'package:fath_school/data/datasources/rating_remote_datasource.dart';
 import 'package:fath_school/presentation/auth/bloc/forgot_password/forgot_password_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/add_journal/add_journal_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/add_rating/add_rating_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/change_password/change_password_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_activity_log/get_activity_log_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_details_permission/get_details_permission_bloc.dart';
@@ -125,6 +127,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => InfoBloc(InfoRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) => AddRatingBloc(RatingRemoteDatasource()),
         ),
         BlocProvider(
           create: (context) =>

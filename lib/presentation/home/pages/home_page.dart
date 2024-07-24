@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
 import 'package:fath_school/presentation/home/pages/info_page.dart';
+import 'package:fath_school/presentation/home/pages/rating_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -560,14 +561,7 @@ class _HomePageState extends State<HomePage> {
                           label: 'Ulasan ',
                           iconPath: Assets.icons.menu.jurnal.path,
                           onPressed: () {
-                            context.push(const JournalPage());
-                          },
-                        ),
-                        MenuButton(
-                          label: 'List Ulasan',
-                          iconPath: Assets.icons.menu.catatan.path,
-                          onPressed: () {
-                            context.push(const JournalListPage());
+                            context.push(const RatingPage());
                           },
                         ),
                         MenuButton(
@@ -757,18 +751,22 @@ void showClosableAlert(BuildContext context, String url) {
     context: context,
     barrierDismissible: false,
     builder: (BuildContext context) {
-      return AlertDialog(
-        title: const Text('Pembaruan Diperlukan'),
-        content: const Text(
-            'Sekarang aplikasi sudah tersedia di Google Play Store, Silahkan unduh.'),
-        actions: <Widget>[
-          TextButton(
-            child: const Text('Download'),
-            onPressed: () {
-              _launchURL(url);
-            },
-          ),
-        ],
+      return WillPopScope(
+        onWillPop: () async => false,
+        child: AlertDialog(
+          title: const Text('Pembaruan Diperlukan'),
+          content: const Text(
+              'Sekarang aplikasi sudah tersedia di Google Play Store, Silahkan unduh.'),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Download'),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog first
+                _launchURL(url); // Then launch the URL
+              },
+            ),
+          ],
+        ),
       );
     },
   );
@@ -779,12 +777,15 @@ void showMaintenanceAlert(BuildContext context) {
     context: context,
     barrierDismissible: false,
     builder: (BuildContext context) {
-      return const AlertDialog(
-        title: Text('Aplikasi Sedang Dalam Pemeliharaan'),
-        content: Text(
-          "Kami sedang melakukan pemeliharaan rutin untuk meningkatkan kualitas layanan kami. Aplikasi ini akan kembali dapat diakses segera setelah pemeliharaan selesai.\n\n"
-          "Kami mohon maaf atas ketidaknyamanan ini dan terima kasih atas kesabaran Anda.\n\n"
-          "Salam,\nTim Pengembang",
+      return WillPopScope(
+        onWillPop: () async => false,
+        child: const AlertDialog(
+          title: Text('Aplikasi Sedang Dalam Pemeliharaan'),
+          content: Text(
+            "Kami sedang melakukan pemeliharaan rutin untuk meningkatkan kualitas layanan kami. Aplikasi ini akan kembali dapat diakses segera setelah pemeliharaan selesai.\n\n"
+            "Kami mohon maaf atas ketidaknyamanan ini dan terima kasih atas kesabaran Anda.\n\n"
+            "Salam,\nTim Pengembang",
+          ),
         ),
       );
     },

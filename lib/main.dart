@@ -1,6 +1,7 @@
 import 'package:fath_school/data/datasources/activity_log_remote_datasource.dart';
 import 'package:fath_school/data/datasources/info_remote_datasource.dart';
 import 'package:fath_school/data/datasources/firebase_messanging_remote_datasource.dart';
+import 'package:fath_school/data/datasources/mobile_notification_remote_datasource.dart';
 import 'package:fath_school/data/datasources/journal_remote_datasource.dart';
 import 'package:fath_school/data/datasources/rating_remote_datasource.dart';
 import 'package:fath_school/presentation/auth/bloc/forgot_password/forgot_password_bloc.dart';
@@ -12,6 +13,7 @@ import 'package:fath_school/presentation/home/bloc/get_details_permission/get_de
 import 'package:fath_school/presentation/home/bloc/get_leaves_type/get_leaves_type_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_permission_list/get_permission_list_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/get_mobile_notification/get_mobile_notification_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/info/info_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/qrin_attendance/qrin_attendance_bloc.dart';
@@ -138,6 +140,10 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               ChangePasswordBloc(datasource: AuthRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              GetMobileNotificationBloc(MobileNotificationRemoteDatasource()),
         ),
       ],
       child: MaterialApp(

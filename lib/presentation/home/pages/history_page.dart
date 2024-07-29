@@ -4,8 +4,6 @@ import 'package:fath_school/presentation/home/widgets/history_attendace.dart';
 import 'package:fath_school/presentation/home/widgets/history_location.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-// import 'package:calendar_timeline_sbk/calendar_timeline.dart';
-import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -45,13 +43,6 @@ class _HistoryPageState extends State<HistoryPage> {
   Future<void> _refreshData() async {
     await _getAttendanceForCurrentDate();
   }
-
-  // String _convertToGmt7(String time) {
-  //   final utcTime = DateFormat('HH:mm:ss').parseUtc(time);
-  //   final gmt7 = tz.getLocation('Asia/Jakarta');
-  //   final gmt7Time = tz.TZDateTime.from(utcTime, gmt7);
-  //   return DateFormat('HH:mm:ss').format(gmt7Time);
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -114,23 +105,6 @@ class _HistoryPageState extends State<HistoryPage> {
                     ),
                   ),
                 ),
-                // CalendarTimeline(
-                //   initialDate: DateTime.now(),
-                //   firstDate: DateTime(2019, 1, 15),
-                //   lastDate: DateTime.now().add(const Duration(days: 7)),
-                //   onDateSelected: (date) {
-                //     final selectedDate = DateFormat('yyyy-MM-dd').format(date);
-                //     context.read<GetAttendanceByDateBloc>().add(
-                //       GetAttendanceByDateEvent.getAttendanceByDate(selectedDate),
-                //     );
-                //   },
-                //   leftMargin: 20,
-                //   monthColor: AppColors.grey,
-                //   dayColor: AppColors.black,
-                //   activeDayColor: Colors.white,
-                //   activeBackgroundDayColor: AppColors.primary,
-                //   showYears: true,
-                // ),
                 const SpaceHeight(45.0),
                 BlocBuilder<GetAttendanceByDateBloc, GetAttendanceByDateState>(
                   builder: (context, state) {
@@ -176,7 +150,6 @@ class _HistoryPageState extends State<HistoryPage> {
                           children: [
                             HistoryAttendance(
                               statusAbsen: 'Datang',
-                              // time: attendance.timeIn != null ? _convertToGmt7(attendance.timeIn!) : 'N/A',
                               time: attendance.timeIn != null
                                   ? attendance.timeIn!
                                   : 'N/A',

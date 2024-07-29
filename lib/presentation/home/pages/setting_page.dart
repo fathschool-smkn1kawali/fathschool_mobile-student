@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/presentation/home/bloc/update_profile/update_profile_bloc.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/core/core.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
@@ -34,9 +33,7 @@ class _SettingPageState extends State<SettingPage> {
           _avatarFile = File(pickedFile.path);
           _showButtons = true;
         });
-      } else {
-        _showCustomDialog('Error', 'Invalid image selected.', Colors.red);
-      }
+      } 
     }
   }
 
@@ -45,17 +42,17 @@ class _SettingPageState extends State<SettingPage> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Ganti Foto Profile'),
-          content: Text('Apakah Anda yakin ingin mengubah gambar profil Anda?'),
+          title: const Text('Ganti Foto Profile'),
+          content: const Text('Apakah Anda yakin ingin mengubah gambar profil Anda?'),
           actions: <Widget>[
             TextButton(
-              child: Text('Batal'),
+              child: const Text('Batal'),
               onPressed: () {
                 Navigator.of(context).pop();
               },
             ),
             TextButton(
-              child: Text('Iya'),
+              child: const Text('Iya'),
               onPressed: () {
                 Navigator.of(context).pop();
                 _changeAvatar();
@@ -77,7 +74,7 @@ class _SettingPageState extends State<SettingPage> {
           backgroundColor: color,
           actions: <Widget>[
             TextButton(
-              child: Text('OK'),
+              child: const Text('OK'),
               onPressed: () {
                 Navigator.of(context).pop();
               },
@@ -174,8 +171,7 @@ class _SettingPageState extends State<SettingPage> {
                                   } else {
                                     final user = snapshot.data?.user;
                                     final photoUrl =
-                                        '${Variables.baseUrl}/storage/images/${user?.profilePhotoPath}' ??
-                                            'https://i.pinimg.com/originals/1b/14/53/1b14536a5f7e70664550df4ccaa5b231.jpg';
+                                        '${Variables.baseUrl}/storage/images/${user?.profilePhotoPath}';
                                     return GestureDetector(
                                       onTap: () {
                                         if (_avatarFile == null) {
@@ -283,9 +279,9 @@ class _SettingPageState extends State<SettingPage> {
                                           ),
                                           maxLines: 2,
                                         ),
-                                        Text(
+                                        const Text(
                                           'SMKN 1 KAWALI', // user?.role ?? 'Cashier',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 20.0,
                                             color: Color.fromARGB(
                                                 255, 238, 255, 0),

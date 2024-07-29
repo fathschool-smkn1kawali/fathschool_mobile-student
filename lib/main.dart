@@ -1,22 +1,15 @@
 import 'package:fath_school/data/datasources/activity_log_remote_datasource.dart';
 import 'package:fath_school/data/datasources/info_remote_datasource.dart';
 import 'package:fath_school/data/datasources/firebase_messanging_remote_datasource.dart';
-import 'package:fath_school/data/datasources/journal_remote_datasource.dart';
 import 'package:fath_school/data/datasources/rating_remote_datasource.dart';
 import 'package:fath_school/presentation/auth/bloc/forgot_password/forgot_password_bloc.dart';
-import 'package:fath_school/presentation/home/bloc/add_journal/add_journal_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/add_rating/add_rating_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/change_password/change_password_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_activity_log/get_activity_log_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_details_permission/get_details_permission_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_leaves_type/get_leaves_type_bloc.dart';
-import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_permission_list/get_permission_list_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/info/info_bloc.dart';
-import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
-import 'package:fath_school/presentation/home/bloc/qrin_attendance/qrin_attendance_bloc.dart';
-import 'package:fath_school/presentation/home/bloc/qrout_attendance/qrout_attendance_bloc.dart';
-import 'package:fath_school/presentation/home/bloc/student_attendance/student_attendance_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/update_profile/update_profile_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/data/datasources/attendance_remote_datasource.dart';
@@ -46,7 +39,8 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   await FirebaseMessangingRemoteDatasource().initialize();
-  await initializeDateFormatting('id_ID', null).then((_) => runApp(MyApp()));
+  await initializeDateFormatting('id_ID', null)
+      .then((_) => runApp(const MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -89,26 +83,6 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               GetAttendanceByDateBloc(AttendanceRemoteDatasource()),
-        ),
-        BlocProvider(
-          create: (context) => GetLessonBloc(AttendanceRemoteDatasource()),
-        ),
-        BlocProvider(
-          create: (context) => QrinAttendanceBloc(AttendanceRemoteDatasource()),
-        ),
-        BlocProvider(
-          create: (context) =>
-              QroutAttendanceBloc(AttendanceRemoteDatasource()),
-        ),
-        BlocProvider(
-          create: (context) => IsQredinBloc(AttendanceRemoteDatasource()),
-        ),
-        BlocProvider(
-          create: (context) =>
-              StudentAttendanceBloc(AttendanceRemoteDatasource()),
-        ),
-        BlocProvider(
-          create: (context) => AddJournalBloc(JournalRemoteDatasource()),
         ),
         BlocProvider(
           create: (context) =>

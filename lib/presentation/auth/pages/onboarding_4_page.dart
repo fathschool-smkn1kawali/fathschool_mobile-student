@@ -23,7 +23,6 @@ class _OnBoarding4PageState extends State<OnBoarding4Page> {
     final double horizontalPadding = screenSize.width * 0.1; // 10% of screen width
     final double imageHeight = screenSize.height * 0.46; // 40% of screen height
     final double titleFontSize = screenSize.width * 0.06; // 6% of screen width
-    final double subtitleFontSize = screenSize.width * 0.045; // 4.5% of screen width
     final double buttonSize = screenSize.width * 0.15; // 15% of screen width
 
     return Scaffold(
@@ -41,7 +40,7 @@ class _OnBoarding4PageState extends State<OnBoarding4Page> {
             Padding(
               padding: EdgeInsets.all(horizontalPadding * 0.2),
               child: Image(
-                image: AssetImage('assets/images/on4.png'),
+                image: const AssetImage('assets/images/on4.png'),
                 height: imageHeight,
               ),
             ),
@@ -73,7 +72,7 @@ SMKS Muhammadiyah 3 Bandung
                       context.push(const OnBoarding3Page());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/back.png'),
+                      image: const AssetImage('assets/images/back.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),
@@ -83,7 +82,7 @@ SMKS Muhammadiyah 3 Bandung
                       context.push(const LoginPage());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/toLogin.png'),
+                      image: const AssetImage('assets/images/toLogin.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),

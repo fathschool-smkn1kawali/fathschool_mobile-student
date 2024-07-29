@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:fath_school/core/core.dart';
-import 'package:fath_school/presentation/home/pages/journal_page.dart';
 
 class NotificationDetailPage extends StatefulWidget {
   const NotificationDetailPage({super.key});
@@ -45,13 +44,13 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                               color: Colors.grey.withOpacity(0.25),
                               spreadRadius: 2,
                               blurRadius: 4,
-                              offset: Offset(0, 4)
+                              offset: const Offset(0, 4)
                             )
                           ]
                         ),
                         width: double.infinity,
                         // height: 625.0,
-                        child: Column(
+                        child: const Column(
                               children: [
                                 Padding(
                                   padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
@@ -83,7 +82,7 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                                     ),
                                   ),
                                 ),
-                                const SpaceHeight(15),
+                                SpaceHeight(15),
                                 Padding(
                                   padding: EdgeInsets.fromLTRB(15, 0, 15, 20),
                                   child: Align(

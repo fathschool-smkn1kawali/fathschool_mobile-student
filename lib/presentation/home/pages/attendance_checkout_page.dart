@@ -4,11 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fath_school/core/ml/recognition_embedding.dart';
 import 'package:fath_school/core/ml/recognizer.dart';
-// import 'package:fath_school/presentation/home/bloc/checkin_attendance/checkin_attendance_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/checkout_attendance/checkout_attendance_bloc.dart';
 import 'package:fath_school/presentation/home/pages/attendance_success_page.dart';
 import 'package:fath_school/presentation/home/pages/location_page.dart';
-import 'package:fath_school/presentation/home/pages/main_page.dart';
 import 'package:fath_school/presentation/home/widgets/face_detector_painter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
@@ -87,7 +85,9 @@ class _AttendanceCheckoutPageState extends State<AttendanceCheckoutPage> {
     List<Face> faces = await detector.processImage(inputImage);
 
     for (Face face in faces) {
-      print("Face location ${face.boundingBox}");
+      if (kDebugMode) {
+        print("Face location ${face.boundingBox}");
+      }
     }
 
     //TODO perform face recognition on detected faces

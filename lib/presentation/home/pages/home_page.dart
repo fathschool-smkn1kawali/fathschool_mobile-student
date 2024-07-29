@@ -1,29 +1,20 @@
 import 'dart:async';
 
 import 'package:fath_school/core/constants/variables.dart';
-import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
 import 'package:fath_school/presentation/home/pages/info_page.dart';
 import 'package:fath_school/presentation/home/pages/rating_page.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:fath_school/core/helper/radius_calculate.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/presentation/home/bloc/get_school/get_school_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';
 import 'package:fath_school/presentation/home/pages/attendance_checkin_page.dart';
 import 'package:fath_school/presentation/home/pages/attendance_checkout_page.dart';
-import 'package:fath_school/presentation/home/pages/class_info_page.dart';
 import 'package:fath_school/presentation/home/pages/history_page.dart';
-import 'package:fath_school/presentation/home/pages/journal_list_page.dart';
-import 'package:fath_school/presentation/home/pages/journal_page.dart';
 import 'package:fath_school/presentation/home/pages/permission_list_page.dart';
 import 'package:fath_school/presentation/home/pages/permission_page.dart';
-import 'package:fath_school/presentation/home/pages/qr_in_page.dart';
-import 'package:fath_school/presentation/home/pages/qr_out_page.dart';
 import 'package:fath_school/presentation/home/pages/register_face_attendance_page.dart';
-import 'package:fath_school/presentation/home/pages/setting_page.dart';
-import 'package:fath_school/presentation/home/pages/student_history_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:location/location.dart';
@@ -56,7 +47,6 @@ class _HomePageState extends State<HomePage> {
     _initializeFaceEmbedding();
     context.read<IsCheckedinBloc>().add(const IsCheckedinEvent.isCheckedIn());
     context.read<GetSchoolBloc>().add(const GetSchoolEvent.getSchool());
-    context.read<IsQredinBloc>().add(const IsQredinEvent.isQredin());
     _requestPermission();
   }
 
@@ -68,7 +58,9 @@ class _HomePageState extends State<HomePage> {
       });
     } catch (e) {
       // Tangani error di sini jika ada masalah dalam mendapatkan authData
-      print('Error fetching auth data: $e');
+      if (kDebugMode) {
+        print('Error fetching auth data: $e');
+      }
       setState(() {
         faceEmbedding = null; // Atur faceEmbedding ke null jika ada kesalahan
       });
@@ -78,23 +70,27 @@ class _HomePageState extends State<HomePage> {
   Future<void> _requestPermission() async {
     final Location location = Location();
 
-    bool _serviceEnabled;
-    PermissionStatus _permissionGranted;
+    bool serviceEnabled;
+    PermissionStatus permissionGranted;
 
-    _serviceEnabled = await location.serviceEnabled();
-    if (!_serviceEnabled) {
-      _serviceEnabled = await location.requestService();
-      if (!_serviceEnabled) {
-        print('Location service is disabled.');
+    serviceEnabled = await location.serviceEnabled();
+    if (!serviceEnabled) {
+      serviceEnabled = await location.requestService();
+      if (!serviceEnabled) {
+        if (kDebugMode) {
+          print('Location service is disabled.');
+        }
         return;
       }
     }
 
-    _permissionGranted = await location.hasPermission();
-    if (_permissionGranted == PermissionStatus.denied) {
-      _permissionGranted = await location.requestPermission();
-      if (_permissionGranted != PermissionStatus.granted) {
-        print('Location permission denied.');
+    permissionGranted = await location.hasPermission();
+    if (permissionGranted == PermissionStatus.denied) {
+      permissionGranted = await location.requestPermission();
+      if (permissionGranted != PermissionStatus.granted) {
+        if (kDebugMode) {
+          print('Location permission denied.');
+        }
         return;
       }
     }
@@ -136,7 +132,6 @@ class _HomePageState extends State<HomePage> {
     _initializeFaceEmbedding();
     context.read<IsCheckedinBloc>().add(const IsCheckedinEvent.isCheckedIn());
     context.read<GetSchoolBloc>().add(const GetSchoolEvent.getSchool());
-    context.read<IsQredinBloc>().add(const IsQredinEvent.isQredin());
     await _startListeningToPositionStream();
     await _fetchUserName();
     await _requestPermission();
@@ -182,7 +177,6 @@ class _HomePageState extends State<HomePage> {
                           height: 48.0,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) {
-                            // Jika terjadi error saat memuat gambar dari jaringan, tampilkan gambar dari asset lokal
                             return Image.asset(
                               'assets/images/Logo-SMKN-1-Kawali.png',
                               width: 48.0,

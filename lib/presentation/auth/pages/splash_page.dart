@@ -1,11 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/presentation/auth/pages/onboarding_1_page.dart';
 import 'package:fath_school/presentation/home/pages/main_page.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/core.dart';
-import 'login_page.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -23,7 +22,9 @@ class _SplashPageState extends State<SplashPage> {
 
   void _navigateBasedOnAuthStatus() async {
     bool isAuth = await AuthLocalDatasource().isAuth();
-    print('Auth status: $isAuth'); // Debug print
+    if (kDebugMode) {
+      print('Auth status: $isAuth');
+    } // Debug print
 
     if (isAuth) {
       Future.delayed(

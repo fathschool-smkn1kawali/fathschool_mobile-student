@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:fath_school/core/constants/variables.dart';
+import 'package:fath_school/presentation/auth/bloc/logout/logout_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/is_rating/is_rating_bloc.dart';
 import 'package:fath_school/presentation/home/pages/info_page.dart';
 import 'package:fath_school/presentation/home/pages/rating_page.dart';
 import 'package:flutter/foundation.dart';
@@ -491,7 +493,9 @@ class _HomePageState extends State<HomePage> {
                                       return;
                                     }
 
-                                    print('jarak radius:  $distanceKm');
+                                    if (kDebugMode) {
+                                      print('jarak radius:  $distanceKm');
+                                    }
 
                                     if (distanceKm > radiusPoint) {
                                       ScaffoldMessenger.of(context)
@@ -551,11 +555,42 @@ class _HomePageState extends State<HomePage> {
                             context.push(const PermissionListPage());
                           },
                         ),
-                        MenuButton(
-                          label: 'Ulasan ',
-                          iconPath: Assets.icons.menu.jurnal.path,
-                          onPressed: () {
-                            context.push(const RatingPage());
+                        BlocConsumer<IsRatingBloc, IsRatingState>(
+                          listener: (context, state) {
+                            state.maybeWhen(
+                              orElse: () {},
+                              success: (data) {
+                                if (data.status) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(data.message.toString()),
+                                      backgroundColor: AppColors.red,
+                                    ),
+                                  );
+                                } else {
+                                  context.push(const RatingPage());
+                                }
+                              },
+                              error: (message) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(message),
+                                    backgroundColor: AppColors.red,
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                          builder: (context, state) {
+                            return MenuButton(
+                              label: 'Ulasan',
+                              iconPath: Assets.icons.menu.jurnal.path,
+                              onPressed: () {
+                                context
+                                    .read<IsRatingBloc>()
+                                    .add(const IsRatingEvent.isRating());
+                              },
+                            );
                           },
                         ),
                         MenuButton(
@@ -621,7 +656,9 @@ class _HomePageState extends State<HomePage> {
                                       return;
                                     }
 
-                                    print('jarak radius:  $distanceKm');
+                                    if (kDebugMode) {
+                                      print('jarak radius:  $distanceKm');
+                                    }
 
                                     if (distanceKm > radiusPoint) {
                                       ScaffoldMessenger.of(context)
@@ -773,13 +810,40 @@ void showMaintenanceAlert(BuildContext context) {
     builder: (BuildContext context) {
       return WillPopScope(
         onWillPop: () async => false,
-        child: const AlertDialog(
-          title: Text('Aplikasi Sedang Dalam Pemeliharaan'),
-          content: Text(
+        child: AlertDialog(
+          title: const Text('Aplikasi Sedang Dalam Pemeliharaan'),
+          content: const Text(
             "Kami sedang melakukan pemeliharaan rutin untuk meningkatkan kualitas layanan kami. Aplikasi ini akan kembali dapat diakses segera setelah pemeliharaan selesai.\n\n"
             "Kami mohon maaf atas ketidaknyamanan ini dan terima kasih atas kesabaran Anda.\n\n"
             "Salam,\nTim Pengembang",
           ),
+          actions: [
+            BlocBuilder<LogoutBloc, LogoutState>(
+              builder: (context, state) {
+                return state.maybeWhen(
+                  orElse: () {
+                    return ElevatedButton(
+                      onPressed: () {
+                        context
+                            .read<LogoutBloc>()
+                            .add(const LogoutEvent.logout());
+                      },
+                      style: ElevatedButton.styleFrom(
+                        foregroundColor: AppColors.white,
+                        backgroundColor: AppColors.red, // Warna teks
+                      ),
+                      child: const Text('Logout'),
+                    );
+                  },
+                  loading: () {
+                    return const Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  },
+                );
+              },
+            ),
+          ],
         ),
       );
     },

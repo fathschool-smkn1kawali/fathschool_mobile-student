@@ -57,7 +57,7 @@ class _AttendanceCheckinPageState extends State<AttendanceCheckinPage> {
 
   _initializeCamera() async {
     _availableCameras = await availableCameras();
-    _controller = CameraController(description, ResolutionPreset.high);
+    _controller = CameraController(description, ResolutionPreset.low);
     await _controller!.initialize().then((_) {
       if (!mounted) {
         return;
@@ -247,8 +247,6 @@ class _AttendanceCheckinPageState extends State<AttendanceCheckinPage> {
     _initializeCamera();
   }
 
-
-
   // TODO Show rectangles around detected faces
   Widget buildResult() {
     if (_scanResults == null || !_controller!.value.isInitialized) {
@@ -309,7 +307,6 @@ class _AttendanceCheckinPageState extends State<AttendanceCheckinPage> {
       debugPrint('An unknown error occurred: $e');
     }
   }
-
 
   @override
   void dispose() {

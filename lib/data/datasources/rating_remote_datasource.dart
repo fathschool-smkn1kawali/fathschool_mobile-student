@@ -36,4 +36,38 @@ class RatingRemoteDatasource {
       return Left(error);
     }
   }
+
+  Future<Either<String, (bool, bool)>> isRating() async {
+    final authData = await AuthLocalDatasource().getAuthData();
+
+    final url = Uri.parse('${Variables.baseUrl}/api/is-rate-teacher');
+    final response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${authData?.token}',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      try {
+        final responseData = jsonDecode(response.body);
+
+        // Verifikasi tipe data sebelum dikembalikan
+        final bool message =
+            responseData['message'] is bool ? responseData['message'] : false;
+        final bool status =
+            responseData['status'] is bool ? responseData['status'] : false;
+
+        return Right((message, status));
+      } catch (e) {
+        return const Left('Failed to parse response');
+      }
+    } else {
+      final errorData = jsonDecode(response.body);
+      final errorMessage = errorData['message'] ?? 'Failed to get rate status';
+      return Left(errorMessage);
+    }
+  }
 }

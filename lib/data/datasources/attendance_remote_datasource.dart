@@ -114,5 +114,4 @@ class AttendanceRemoteDatasource {
       return const Left('Failed to get attendance');
     }
   }
-
 }

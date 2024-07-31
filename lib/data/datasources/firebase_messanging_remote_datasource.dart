@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/data/datasources/auth_remote_datasource.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class FirebaseMessangingRemoteDatasource {
@@ -34,7 +35,9 @@ class FirebaseMessangingRemoteDatasource {
 
     final fcmToken = await _firebaseMessaging.getToken();
 
-    print('FCM Token: $fcmToken');
+    if (kDebugMode) {
+      print('FCM Token: $fcmToken');
+    }
 
     if (await AuthLocalDatasource().getAuthData() != null) {
       AuthRemoteDatasource().updateFcmToken(fcmToken!);
@@ -42,8 +45,10 @@ class FirebaseMessangingRemoteDatasource {
 
     FirebaseMessaging.instance.getInitialMessage();
     FirebaseMessaging.onMessage.listen((message) {
-      print(message.notification?.body);
-      print(message.notification?.title);
+      if (kDebugMode) {
+        print(message.notification?.body);
+        print(message.notification?.title);
+      }
     });
 
     FirebaseMessaging.onMessage.listen(firebaseBackgroundHandler);

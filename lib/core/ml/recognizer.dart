@@ -4,6 +4,7 @@ import 'dart:ui';
 
 import 'package:fath_school/core/ml/recognition_embedding.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
+import 'package:flutter/foundation.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 import 'package:image/image.dart' as img;
 
@@ -19,7 +20,9 @@ class Recognizer {
     try {
       interpreter = await Interpreter.fromAsset(modelName);
     } catch (e) {
-      print('Unable to create interpreter, Caught Exception: ${e.toString()}');
+      if (kDebugMode) {
+        print('Unable to create interpreter, Caught Exception: ${e.toString()}');
+      }
     }
   }
 
@@ -60,7 +63,9 @@ class Recognizer {
   RecognitionEmbedding recognize(img.Image image, Rect location) {
     //TODO crop face from image resize it and convert it to float array
     var input = imageToArray(image);
-    print(input.shape.toString());
+    if (kDebugMode) {
+      print(input.shape.toString());
+    }
 
     //TODO output array
     List output = List.filled(1 * 192, 0).reshape([1, 192]);
@@ -97,7 +102,9 @@ class Recognizer {
     final authData = await AuthLocalDatasource().getAuthData();
     final faceEmbedding = authData!.user!.faceEmbedding;
     PairEmbedding pair = findNearest(emb, faceEmbedding!.split(',').map((e) => double.parse(e)).toList().cast<double>());
-    print("distance= ${pair.distance}");
+    if (kDebugMode) {
+      print("distance= ${pair.distance}");
+    }
     if (pair.distance < 1.0) {
       return true;
     }

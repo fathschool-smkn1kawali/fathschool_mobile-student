@@ -1,6 +1,7 @@
 import 'package:fath_school/data/datasources/permisson_remote_datasource.dart';
 import 'package:fath_school/presentation/home/bloc/get_permission_list/get_permission_list_bloc.dart';
 import 'package:fath_school/presentation/home/pages/permission_detail_page.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -70,7 +71,9 @@ class _PermissionListPageState extends State<PermissionListPage> {
                               MaterialPageRoute(
                                   builder: (context) =>
                                       PermissionDetailPage(id: permission.id)));
-                          print('Permission ${permission.title} tapped');
+                          if (kDebugMode) {
+                            print('Permission ${permission.title} tapped');
+                          }
                         },
                         child: Stack(
                           children: [

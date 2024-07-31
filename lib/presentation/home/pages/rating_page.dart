@@ -119,7 +119,7 @@ class _RatingPageState extends State<RatingPage> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text(
-                                    'Please select a rating and provide a comment.'),
+                                    'Silakan pilih rating dan berikan komentar.'),
                                 backgroundColor: AppColors.red,
                               ),
                             );

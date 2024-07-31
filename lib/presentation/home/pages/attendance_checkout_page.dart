@@ -57,7 +57,7 @@ class _AttendanceCheckoutPageState extends State<AttendanceCheckoutPage> {
 
   _initializeCamera() async {
     _availableCameras = await availableCameras();
-    _controller = CameraController(description, ResolutionPreset.high);
+    _controller = CameraController(description, ResolutionPreset.low);
     await _controller!.initialize().then((_) {
       if (!mounted) {
         return;
@@ -308,12 +308,12 @@ class _AttendanceCheckoutPageState extends State<AttendanceCheckoutPage> {
     }
   }
 
-    @override
-    void dispose() {
-      _controller?.stopImageStream();
-      _controller?.dispose();
-      super.dispose();
-    }
+  @override
+  void dispose() {
+    _controller?.stopImageStream();
+    _controller?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

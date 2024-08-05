@@ -13,6 +13,7 @@ import 'package:fath_school/presentation/home/bloc/get_permission_list/get_permi
 import 'package:fath_school/presentation/home/bloc/get_mobile_notification/get_mobile_notification_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/info/info_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/is_rating/is_rating_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/setting_mobile/setting_mobile_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/update_profile/update_profile_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/data/datasources/attendance_remote_datasource.dart';
@@ -122,6 +123,9 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               GetMobileNotificationBloc(MobileNotificationRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) => SettingMobileBloc(AuthRemoteDatasource()),
         ),
       ],
       child: MaterialApp(

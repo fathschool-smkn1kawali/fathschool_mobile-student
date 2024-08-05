@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/presentation/auth/bloc/logout/logout_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/is_rating/is_rating_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/setting_mobile/setting_mobile_bloc.dart';
 import 'package:fath_school/presentation/home/pages/info_page.dart';
 import 'package:fath_school/presentation/home/pages/rating_page.dart';
 import 'package:flutter/foundation.dart';
@@ -237,11 +238,13 @@ class _HomePageState extends State<HomePage> {
                             color: AppColors.grey,
                           ),
                         ),
-                        BlocBuilder<GetSchoolBloc, GetSchoolState>(
+                        BlocBuilder<SettingMobileBloc, SettingMobileState>(
                           builder: (context, state) {
                             return state.maybeWhen(
-                              success: (data) {
-                                final productionStatus = data.productionStatus;
+                              loaded: (data) {
+                                final productionStatus =
+                                    data.productionVersionStudent ?? '';
+
                                 if (productionStatus == 'Maintenance' &&
                                     !_isAlertShown) {
                                   WidgetsBinding.instance
@@ -251,14 +254,13 @@ class _HomePageState extends State<HomePage> {
                                       _isAlertShown = true;
                                     });
                                   });
-                                  return const SizedBox
-                                      .shrink(); // Return an empty widget
+                                  return const SizedBox.shrink();
                                 } else if (productionStatus != 'Alpha' &&
                                     !_isAlertShown) {
                                   WidgetsBinding.instance
                                       .addPostFrameCallback((_) {
                                     showClosableAlert(
-                                        context, data.linkGooglePlay!);
+                                        context, data.googlePlayLinkStudent!);
                                     setState(() {
                                       _isAlertShown = true;
                                     });

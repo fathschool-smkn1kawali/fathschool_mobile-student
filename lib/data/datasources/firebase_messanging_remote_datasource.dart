@@ -64,7 +64,7 @@ class FirebaseMessangingRemoteDatasource {
       body,
       const NotificationDetails(
         android: AndroidNotificationDetails(
-            'com.example.fath_school_student', 'app',
+            'com.fath_school_student', 'app',
             importance: Importance.max),
         iOS: DarwinNotificationDetails(),
       ),

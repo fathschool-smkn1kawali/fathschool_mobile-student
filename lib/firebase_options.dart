@@ -54,7 +54,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyD0xxRWDwRxQM5-YRPJWuijpcEwNnE_7oU',
-    appId: '1:932196701812:android:6d932c338513b00e0fa321',
+    appId: '1:932196701812:android:09f774366e833e4c0fa321',
     messagingSenderId: '932196701812',
     projectId: 'fathschool-991e8',
     storageBucket: 'fathschool-991e8.appspot.com',

@@ -31,7 +31,7 @@ class AttendanceRemoteDatasource {
 
   Future<Either<String, (bool, bool)>> isCheckedin() async {
     final authData = await AuthLocalDatasource().getAuthData();
-    final url = Uri.parse('${Variables.baseUrl}/api/is-checkin');
+    final url = Uri.parse('${Variables.baseUrl}/api/is-checkin/student');
     final response = await http.get(
       url,
       headers: {
@@ -55,7 +55,7 @@ class AttendanceRemoteDatasource {
   Future<Either<String, CheckInOutResponseModel>> checkin(
       CheckInOutRequestModel data) async {
     final authData = await AuthLocalDatasource().getAuthData();
-    final url = Uri.parse('${Variables.baseUrl}/api/checkin');
+    final url = Uri.parse('${Variables.baseUrl}/api/checkin/student');
     final response = await http.post(
       url,
       headers: {
@@ -76,7 +76,7 @@ class AttendanceRemoteDatasource {
   Future<Either<String, CheckInOutResponseModel>> checkout(
       CheckInOutRequestModel data) async {
     final authData = await AuthLocalDatasource().getAuthData();
-    final url = Uri.parse('${Variables.baseUrl}/api/checkout');
+    final url = Uri.parse('${Variables.baseUrl}/api/checkout/student');
     final response = await http.post(
       url,
       headers: {

@@ -1,4 +1,4 @@
-# fath_school
+# fath_school student
 
 A new Flutter project.
 

@@ -126,12 +126,6 @@ class _HistoryPageState extends State<HistoryPage> {
                                 'Tidak ada absensi yang anda lakukan pada hari ini.'));
                       },
                       loaded: (attendance) {
-                        if (attendance == null) {
-                          return const Center(
-                              child: Text(
-                                  'Tidak ada absensi yang anda lakukan pada hari ini.'));
-                        }
-
                         final latlonIn = attendance.latlonIn;
                         final latlonOut = attendance.latlonOut;
 

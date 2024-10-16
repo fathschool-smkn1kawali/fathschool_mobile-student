@@ -19,8 +19,10 @@ class _OnBoarding3PageState extends State<OnBoarding3Page> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    final double verticalPadding = screenSize.height * 0.07; // 7% of screen height
-    final double horizontalPadding = screenSize.width * 0.1; // 10% of screen width
+    final double verticalPadding =
+        screenSize.height * 0.07; // 7% of screen height
+    final double horizontalPadding =
+        screenSize.width * 0.1; // 10% of screen width
     final double imageHeight = screenSize.height * 0.4; // 40% of screen height
     final double titleFontSize = screenSize.width * 0.06; // 6% of screen width
     final double buttonSize = screenSize.width * 0.15; // 15% of screen width
@@ -40,12 +42,14 @@ class _OnBoarding3PageState extends State<OnBoarding3Page> {
             Padding(
               padding: EdgeInsets.all(horizontalPadding),
               child: Image(
-                image: AssetImage('assets/images/on3.png'),
+                image: const AssetImage('assets/images/on3.png'),
                 height: imageHeight,
               ),
             ),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: horizontalPadding, vertical: verticalPadding * 0.2),
+              padding: EdgeInsets.symmetric(
+                  horizontal: horizontalPadding,
+                  vertical: verticalPadding * 0.2),
               child: Text(
                 '''
 Build With ❤︎
@@ -70,7 +74,7 @@ Dikembangkan oleh PT. Fath Synergy Group & SMKN 1 Kawali
                       context.push(const OnBoarding2Page());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/back.png'),
+                      image: const AssetImage('assets/images/back.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),
@@ -80,7 +84,7 @@ Dikembangkan oleh PT. Fath Synergy Group & SMKN 1 Kawali
                       context.push(const OnBoarding4Page());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/next.png'),
+                      image: const AssetImage('assets/images/next.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),

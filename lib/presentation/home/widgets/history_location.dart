@@ -19,8 +19,9 @@ class HistoryLocation extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color:
-            isAttendance ? AppColors.primary : Color.fromARGB(255, 146, 18, 18),
+        color: isAttendance
+            ? AppColors.primary
+            : const Color.fromARGB(255, 146, 18, 18),
         borderRadius: BorderRadius.circular(16.0),
       ),
       child: Column(

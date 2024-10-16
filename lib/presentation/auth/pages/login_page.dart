@@ -103,7 +103,7 @@ class _LoginPageState extends State<LoginPage> {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  child: Text('Lupa Password?'),
+                  child: const Text('Lupa Password?'),
                   onPressed: () {
                     context.push(const ForgotPage());
                   },

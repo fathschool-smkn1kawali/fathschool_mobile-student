@@ -19,11 +19,14 @@ class _OnBoarding2PageState extends State<OnBoarding2Page> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    final double verticalPadding = screenSize.height * 0.07; // 7% of screen height
-    final double horizontalPadding = screenSize.width * 0.1; // 10% of screen width
+    final double verticalPadding =
+        screenSize.height * 0.07; // 7% of screen height
+    final double horizontalPadding =
+        screenSize.width * 0.1; // 10% of screen width
     final double imageHeight = screenSize.height * 0.19; // 40% of screen height
     final double titleFontSize = screenSize.width * 0.08; // 8% of screen width
-    final double descriptionFontSize = screenSize.width * 0.05; // 5% of screen width
+    final double descriptionFontSize =
+        screenSize.width * 0.05; // 5% of screen width
     final double buttonSize = screenSize.width * 0.15; // 15% of screen width
 
     return Scaffold(
@@ -41,12 +44,14 @@ class _OnBoarding2PageState extends State<OnBoarding2Page> {
             Padding(
               padding: EdgeInsets.all(horizontalPadding),
               child: Image(
-                image: AssetImage('assets/images/on2.png'),
+                image: const AssetImage('assets/images/on2.png'),
                 height: imageHeight,
               ),
             ),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: horizontalPadding, vertical: verticalPadding * 0.2),
+              padding: EdgeInsets.symmetric(
+                  horizontal: horizontalPadding,
+                  vertical: verticalPadding * 0.2),
               child: Text(
                 '''
 Kenalkan Aplikasi FathSchool
@@ -85,7 +90,7 @@ FathSchool adalah sistem informasi sekolah terintegrasi yang menawarkan solusi l
                       context.push(const OnBoarding1Page());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/back.png'),
+                      image: const AssetImage('assets/images/back.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),
@@ -95,7 +100,7 @@ FathSchool adalah sistem informasi sekolah terintegrasi yang menawarkan solusi l
                       context.push(const OnBoarding3Page());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/next.png'),
+                      image: const AssetImage('assets/images/next.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),

@@ -1,0 +1,5 @@
+key smkn 1 kawali student
+storePassword=ifathforce1m!
+keyPassword=ifathforce1m!
+keyAlias=fathschool_gtk
+storeFile=../fathschool_gtk.jks

@@ -5,7 +5,8 @@ import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:http/http.dart' as http;
 
 class MobileNotificationRemoteDatasource {
-  Future<Either<String, MobileNotificationResponseModel>> getMobileNotification() async {
+  Future<Either<String, MobileNotificationResponseModel>>
+      getMobileNotification() async {
     try {
       final authData = await AuthLocalDatasource().getAuthData();
       final response = await http.get(
@@ -19,7 +20,7 @@ class MobileNotificationRemoteDatasource {
       if (response.statusCode == 200) {
         return Right(MobileNotificationResponseModel.fromJson(response.body));
       } else {
-        return Left('Failed to get mobile notification');
+        return const Left('Failed to get mobile notification');
       }
       // return Right(MobileNotificationResponseModel(
       //   status: 'success',
@@ -79,4 +80,5 @@ class MobileNotificationRemoteDatasource {
     } catch (e) {
       return Left('Failed to get mobile notification: ${e.toString()}');
     }
-}}
+  }
+}

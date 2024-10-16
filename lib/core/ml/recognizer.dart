@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:fath_school/core/ml/recognition_embedding.dart';
@@ -21,7 +20,8 @@ class Recognizer {
       interpreter = await Interpreter.fromAsset(modelName);
     } catch (e) {
       if (kDebugMode) {
-        print('Unable to create interpreter, Caught Exception: ${e.toString()}');
+        print(
+            'Unable to create interpreter, Caught Exception: ${e.toString()}');
       }
     }
   }
@@ -101,7 +101,13 @@ class Recognizer {
   Future<bool> isValidFace(List<double> emb) async {
     final authData = await AuthLocalDatasource().getAuthData();
     final faceEmbedding = authData!.user!.faceEmbedding;
-    PairEmbedding pair = findNearest(emb, faceEmbedding!.split(',').map((e) => double.parse(e)).toList().cast<double>());
+    PairEmbedding pair = findNearest(
+        emb,
+        faceEmbedding!
+            .split(',')
+            .map((e) => double.parse(e))
+            .toList()
+            .cast<double>());
     if (kDebugMode) {
       print("distance= ${pair.distance}");
     }

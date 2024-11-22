@@ -178,7 +178,7 @@ class _HomePageState extends State<HomePage> {
               padding: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: Assets.images.bgSecond.provider(),
+                  image: Assets.images.bgUpdate.provider(),
                   alignment: Alignment.topCenter,
                 ),
               ),
@@ -208,7 +208,7 @@ class _HomePageState extends State<HomePage> {
                       const SpaceWidth(12.0),
                       Expanded(
                         child: Text(
-                          'Hello, ${_userName ?? 'Hello, Chopper Sensei'}',
+                          'Hello, ${_userName ?? 'Hello'}',
                           style: const TextStyle(
                             fontSize: 18.0,
                             color: AppColors.white,
@@ -218,12 +218,25 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ],
                   ),
-                  const SpaceHeight(24.0),
+
+                  // Row Hero
+                  const SpaceHeight(25.0),
                   Container(
-                    padding: const EdgeInsets.all(24.0),
+                    padding: const EdgeInsets.all(16.0),
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 16.0), // Margin kanan dan kiri
                     decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(20.0),
+                      color: const Color.fromARGB(255, 214, 252, 3),
+                      borderRadius: BorderRadius.circular(16.0),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color.fromARGB(100, 0, 0, 0), // Warna shadow
+                          offset: Offset(
+                              0, 4), // Posisi shadow (horizontal, vertical)
+                          blurRadius: 6.0, // Jarak kabur shadow
+                          spreadRadius: 1.0, // Penyebaran shadow
+                        ),
+                      ],
                     ),
                     child: Column(
                       children: [
@@ -239,64 +252,22 @@ class _HomePageState extends State<HomePage> {
                           DateFormat("EEEE, d MMMM yyyy", "id_ID")
                               .format(DateTime.now()),
                           style: const TextStyle(
-                            color: AppColors.grey,
+                            color: Color.fromARGB(255, 51, 47, 47),
                             fontSize: 12.0,
                           ),
                         ),
                         const SpaceHeight(18.0),
-                        const Divider(),
-                        const SpaceHeight(30.0),
+                        const Divider(
+                          color: AppColors.primary, //
+                        ),
+                        const SpaceHeight(18.0),
                         Text(
                           DateFormat("EEEE, d MMMM yyyy", "id_ID")
                               .format(DateTime.now()),
                           style: const TextStyle(
                             fontWeight: FontWeight.w600,
-                            color: AppColors.grey,
+                            color: Color.fromARGB(255, 51, 47, 47),
                           ),
-                        ),
-                        BlocBuilder<SettingMobileBloc, SettingMobileState>(
-                          builder: (context, state) {
-                            return state.maybeWhen(
-                              loaded: (data) {
-                                final productionStatus =
-                                    data.productionVersionStudent ?? '';
-                                final appVersion = data.appVersionStudent ?? '';
-
-                                if (productionStatus == 'Maintenance' &&
-                                    !_isAlertShown) {
-                                  WidgetsBinding.instance
-                                      .addPostFrameCallback((_) {
-                                    showMaintenanceAlert(context);
-                                    setState(() {
-                                      _isAlertShown = true;
-                                    });
-                                  });
-                                  return const SizedBox.shrink();
-                                } else if (_currentAppVersion != null &&
-                                    appVersion != _currentAppVersion &&
-                                    !_isAlertShown) {
-                                  print(
-                                      'Current App Version: $_currentAppVersion');
-                                  print('App Version from State: $appVersion');
-                                  WidgetsBinding.instance
-                                      .addPostFrameCallback((_) {
-                                    showClosableAlert(
-                                        context,
-                                        data.googlePlayLinkTeacher!,
-                                        appVersion,
-                                        _currentAppVersion);
-                                    setState(() {
-                                      _isAlertShown = true;
-                                    });
-                                  });
-                                  return const SizedBox.shrink();
-                                } else {
-                                  return const SizedBox.shrink();
-                                }
-                              },
-                              orElse: () => const SizedBox.shrink(),
-                            );
-                          },
                         ),
                         const SpaceHeight(6.0),
                         BlocBuilder<GetSchoolBloc, GetSchoolState>(
@@ -330,19 +301,68 @@ class _HomePageState extends State<HomePage> {
                               return const Text(
                                 'Kamu berada di jangkauan absensi',
                                 style: TextStyle(
-                                  color: AppColors.green,
+                                  color: Color.fromARGB(255, 51, 47, 47),
                                   fontSize: 12.0,
                                 ),
                               );
                             } else {
                               return Text(
-                                'Kamu berada di luar jangkauan absensi sejauh $formattedDistance KM',
+                                'Kamu berada di luar jangkauan sejauh $formattedDistance KM',
                                 style: const TextStyle(
-                                  color: AppColors.grey,
+                                  color: AppColors.primary,
                                   fontSize: 12.0,
                                 ),
                               );
                             }
+                          },
+                        ),
+                        BlocBuilder<SettingMobileBloc, SettingMobileState>(
+                          builder: (context, state) {
+                            return state.maybeWhen(
+                              loaded: (data) {
+                                final productionStatus =
+                                    data.productionVersionTeacher ?? '';
+                                final appVersion = data.appVersionTeacher ?? '';
+
+                                if (productionStatus == 'Maintenance' &&
+                                    !_isAlertShown) {
+                                  WidgetsBinding.instance
+                                      .addPostFrameCallback((_) {
+                                    showMaintenanceAlert(context);
+                                    setState(() {
+                                      _isAlertShown = true;
+                                    });
+                                  });
+                                  return const SizedBox.shrink();
+                                } else if (_currentAppVersion != null &&
+                                    appVersion != _currentAppVersion &&
+                                    !_isAlertShown) {
+                                  if (kDebugMode) {
+                                    print(
+                                        'Current App Version: $_currentAppVersion');
+                                  }
+                                  if (kDebugMode) {
+                                    print(
+                                        'App Version from State: $appVersion');
+                                  }
+                                  WidgetsBinding.instance
+                                      .addPostFrameCallback((_) {
+                                    showClosableAlert(
+                                        context,
+                                        data.googlePlayLinkTeacher!,
+                                        appVersion,
+                                        _currentAppVersion);
+                                    setState(() {
+                                      _isAlertShown = true;
+                                    });
+                                  });
+                                  return const SizedBox.shrink();
+                                } else {
+                                  return const SizedBox.shrink();
+                                }
+                              },
+                              orElse: () => const SizedBox.shrink(),
+                            );
                           },
                         ),
                         const SpaceHeight(6.0),
@@ -368,7 +388,8 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ],
                     ),
-                  ),
+                  ), // Akhir Hero
+
                   const SpaceHeight(40.0),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),

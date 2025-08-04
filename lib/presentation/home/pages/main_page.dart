@@ -46,7 +46,7 @@ class _MainPageState extends State<MainPage> {
           borderRadius: const BorderRadius.vertical(top: Radius.circular(16.0)),
           boxShadow: [
             BoxShadow(
-              color: AppColors.black.withOpacity(0.06),
+              color: AppColors.black.withAlpha((0.06 * 255).toInt()),
               blurRadius: 16.0,
               blurStyle: BlurStyle.outer,
               offset: const Offset(0, -8),

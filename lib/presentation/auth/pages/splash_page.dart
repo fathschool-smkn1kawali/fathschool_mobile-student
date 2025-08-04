@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
-import 'package:fath_school/presentation/auth/pages/onboarding_1_page.dart';
 import 'package:fath_school/presentation/home/pages/main_page.dart';
 
 import '../../../core/core.dart';
@@ -27,17 +26,19 @@ class _SplashPageState extends State<SplashPage> {
     } // Debug print
 
     if (isAuth) {
-      Future.delayed(
-        const Duration(seconds: 2),
-        () => Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const MainPage())),
-      );
+      Future.delayed(const Duration(seconds: 2)).then((_) {
+        if (!mounted) return;
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const MainPage()),
+        );
+      });
     } else {
-      Future.delayed(
-        const Duration(seconds: 2),
-        () => Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const OnBoarding1Page())),
-      );
+      Future.delayed(const Duration(seconds: 2)).then((_) {
+        if (!mounted) return;
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const MainPage()),
+        );
+      });
     }
   }
 

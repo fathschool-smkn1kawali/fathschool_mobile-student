@@ -88,7 +88,8 @@ class _ForgotPageState extends State<ForgotPage> {
                       ),
                     );
                     // Tunggu beberapa detik sebelum kembali ke halaman sebelumnya
-                    Future.delayed(const Duration(seconds: 2), () {
+                    Future.delayed(const Duration(seconds: 2)).then((_) {
+                      if (!mounted) return;
                       Navigator.pop(context); // Kembali ke halaman sebelumnya
                     });
                   } else if (state is ForgotPasswordFailure) {

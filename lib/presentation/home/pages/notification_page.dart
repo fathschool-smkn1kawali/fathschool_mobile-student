@@ -1,4 +1,3 @@
-import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/core/core.dart';
 import 'package:fath_school/presentation/home/pages/notification_detail_page.dart';
@@ -72,7 +71,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                       boxShadow: [
                                         BoxShadow(
                                             color:
-                                                Colors.grey.withOpacity(0.25),
+                                                Colors.grey.withAlpha((0.25 * 255).toInt()),
                                             spreadRadius: 2,
                                             blurRadius: 4,
                                             offset: const Offset(0, 4))

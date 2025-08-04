@@ -96,7 +96,7 @@ class HistoryLocation extends StatelessWidget {
           ),
           const SpaceHeight(12.0),
           Button.filled(
-            color: AppColors.white.withOpacity(0.5),
+            color: AppColors.white.withAlpha((0.5 * 255).toInt()),
             onPressed: () {
               context.push(LocationPage(
                 latitude: latitude,

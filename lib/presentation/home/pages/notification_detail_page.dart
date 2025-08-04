@@ -2,7 +2,6 @@ import 'package:fath_school/presentation/home/bloc/get_mobile_notification/get_m
 import 'package:flutter/material.dart';
 import 'package:fath_school/core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fath_school/presentation/home/bloc/get_mobile_notification/get_mobile_notification_bloc.dart';
 
 class NotificationDetailPage extends StatefulWidget {
   final String notification_id;
@@ -54,7 +53,7 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                           borderRadius: BorderRadius.circular(6.0),
                           boxShadow: [
                             BoxShadow(
-                                color: Colors.grey.withOpacity(0.25),
+                                color: Colors.grey.withAlpha((0.25 * 255).toInt()),
                                 spreadRadius: 2,
                                 blurRadius: 4,
                                 offset: const Offset(0, 4))

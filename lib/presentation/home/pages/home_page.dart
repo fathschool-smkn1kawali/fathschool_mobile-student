@@ -443,10 +443,8 @@ class _HomePageState extends State<HomePage> {
                                             _longitude ?? 0.0,
                                             latitudePoint,
                                             longitudePoint);
-
-                                    final position =
-                                        await Geolocator.getCurrentPosition();
-
+                                    final position = await Geolocator.getCurrentPosition();
+                                    if (!mounted) return;
                                     if (position.isMocked) {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
@@ -525,9 +523,8 @@ class _HomePageState extends State<HomePage> {
                                             _longitude ?? 0.0,
                                             latitudePoint,
                                             longitudePoint);
-                                    final position =
-                                        await Geolocator.getCurrentPosition();
-
+                                    final position =await Geolocator.getCurrentPosition();
+                                    if (!mounted) return;
                                     if (position.isMocked) {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
@@ -687,10 +684,8 @@ class _HomePageState extends State<HomePage> {
                                             _longitude ?? 0.0,
                                             latitudePoint,
                                             longitudePoint);
-
-                                    final position =
-                                        await Geolocator.getCurrentPosition();
-
+                                    final position = await Geolocator.getCurrentPosition();
+                                    if (!mounted) return;
                                     if (position.isMocked) {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(

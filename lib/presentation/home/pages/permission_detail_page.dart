@@ -80,7 +80,7 @@ class _PermissionDetailPageState extends State<PermissionDetailPage> {
               borderRadius: BorderRadius.circular(6.0),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.25),
+                  color: Colors.grey.withAlpha((0.25 * 255).toInt()),
                   spreadRadius: 2,
                   blurRadius: 4,
                   offset: const Offset(0, 4),

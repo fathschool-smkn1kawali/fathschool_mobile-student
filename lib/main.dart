@@ -132,9 +132,10 @@ class MyApp extends StatelessWidget {
         title: 'Fathschool Student',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-          dividerTheme:
-              DividerThemeData(color: AppColors.light.withOpacity(0.5)),
-          dialogTheme: const DialogTheme(elevation: 0),
+          dividerTheme: DividerThemeData(
+            color: AppColors.light.withAlpha((0.5 * 255).toInt()),
+          ),
+          dialogTheme: const DialogThemeData(elevation: 0),
           textTheme: GoogleFonts.kumbhSansTextTheme(
             Theme.of(context).textTheme,
           ),

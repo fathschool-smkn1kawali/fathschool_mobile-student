@@ -10,8 +10,8 @@ import 'package:image/image.dart' as img;
 class Recognizer {
   late Interpreter interpreter;
   late InterpreterOptions _interpreterOptions;
-  static const int WIDTH = 112;
-  static const int HEIGHT = 112;
+  static const int width = 112;
+  static const int height = 112;
 
   String get modelName => 'assets/mobile_face_net.tflite';
 
@@ -37,16 +37,16 @@ class Recognizer {
 
   List<dynamic> imageToArray(img.Image inputImage) {
     img.Image resizedImage =
-        img.copyResize(inputImage, width: WIDTH, height: HEIGHT);
+        img.copyResize(inputImage, width: width, height: height);
     List<double> flattenedList = resizedImage.data!
         .expand((channel) => [channel.r, channel.g, channel.b])
         .map((value) => value.toDouble())
         .toList();
     Float32List float32Array = Float32List.fromList(flattenedList);
     int channels = 3;
-    int height = HEIGHT;
-    int width = WIDTH;
-    Float32List reshapedArray = Float32List(1 * height * width * channels);
+    int h = height;
+    int w = width;
+    Float32List reshapedArray = Float32List(1 * h * w * channels);
     for (int c = 0; c < channels; c++) {
       for (int h = 0; h < height; h++) {
         for (int w = 0; w < width; w++) {
@@ -71,7 +71,7 @@ class Recognizer {
     List output = List.filled(1 * 192, 0).reshape([1, 192]);
 
     //TODO performs inference
-    final runs = DateTime.now().millisecondsSinceEpoch;
+    // final runs = DateTime.now().millisecondsSinceEpoch;
     interpreter.run(input, output);
     // final run = DateTime.now().millisecondsSinceEpoch - runs;
     // print('Time to run inference: $run ms$output');

@@ -160,7 +160,6 @@ class _AttendanceCheckinPageState extends State<AttendanceCheckinPage> {
       for (var h = 0; h < height; h++) {
         final uvIndex =
             uvPixelStride * (w / 2).floor() + uvRowStride * (h / 2).floor();
-        final index = h * width + w;
         final yIndex = h * yRowStride + w;
 
         final y = cameraImage.planes[0].bytes[yIndex];
@@ -351,8 +350,8 @@ class _AttendanceCheckinPageState extends State<AttendanceCheckinPage> {
                 padding: const EdgeInsets.all(10.0),
                 decoration: BoxDecoration(
                   color: isFaceRegistered
-                      ? AppColors.primary.withOpacity(0.47)
-                      : AppColors.red.withOpacity(0.47),
+                      ? AppColors.primary.withAlpha((0.47 * 255).toInt())
+                      : AppColors.red.withAlpha((0.47 * 255).toInt()),
                   borderRadius: BorderRadius.circular(10.0),
                 ),
                 child: Text(
@@ -374,7 +373,7 @@ class _AttendanceCheckinPageState extends State<AttendanceCheckinPage> {
                     Container(
                       padding: const EdgeInsets.all(16.0),
                       decoration: BoxDecoration(
-                        color: AppColors.primary.withOpacity(0.47),
+                        color: AppColors.primary.withAlpha((0.47 * 255).toInt()),
                         borderRadius: BorderRadius.circular(10.0),
                       ),
                       child: Row(
